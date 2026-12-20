@@ -1,0 +1,236 @@
+/* =========================================================
+   AUTH PAGES: Login / Register / Forgot password
+   (restyles the existing pages, no other file needs to change)
+   ========================================================= */
+
+@keyframes ap-rise  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes ap-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.15); } }
+@keyframes ap-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes ap-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 122, 26, .55); } 100% { box-shadow: 0 0 0 9px rgba(255, 122, 26, 0); } }
+
+/* ---------- LEFT PANEL ---------- */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, .06);
+  background:
+    radial-gradient(620px 420px at 0% 0%, rgba(255, 122, 26, .26), transparent 62%),
+    radial-gradient(520px 420px at 100% 100%, rgba(255, 94, 0, .2), transparent 62%),
+    #0b0b0b;
+}
+
+/* grid pattern */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .8) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 35%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 30% 35%, #000 0%, transparent 70%);
+}
+
+/* moving glow */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child::after {
+  content: "";
+  position: absolute;
+  left: -120px;
+  top: -120px;
+  width: 440px;
+  height: 440px;
+  border-radius: 9999px;
+  background: rgba(255, 122, 26, .28);
+  filter: blur(120px);
+  pointer-events: none;
+  animation: ap-drift 14s ease-in-out infinite;
+}
+
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > * {
+  position: relative;
+  z-index: 1;
+  animation: ap-rise .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > :nth-child(2) { animation-delay: .15s; }
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > :nth-child(3) { animation-delay: .3s; }
+
+/* logo: always "JP" (Register / Forgot password used "Q") + glow */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:first-child > div:first-child {
+  font-size: 0;
+  box-shadow: 0 0 28px rgba(255, 122, 26, .55);
+  outline: 1px solid rgba(255, 255, 255, .22);
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:first-child > div:first-child::after {
+  content: "JP";
+  font-size: 1.125rem;
+}
+
+/* brand name: JobPortal + small tagline instead of the long title */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:first-child > span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0;
+  line-height: 1;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:first-child > span::before {
+  content: "JobPortal";
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #ffffff 0 37%, #ff7a1a 37% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: max-content;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:first-child > span::after {
+  content: "HR Recruitment & Screening Platform";
+  margin-top: 4px;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  color: rgba(255, 255, 255, .45);
+}
+
+/* small label above the headline -> pill */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:nth-child(2) > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .8rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 122, 26, .3);
+  background: rgba(255, 122, 26, .1);
+  margin-bottom: 1.25rem;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:nth-child(2) > p:first-child::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #ff7a1a;
+  animation: ap-pulse 1.6s ease-out infinite;
+}
+
+/* headline: orange gradient on the 2nd line */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child h1 {
+  letter-spacing: -.02em;
+  font-family: Sora, sans-serif;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child h1 > span {
+  background: linear-gradient(90deg, #ffb26b, #ff7a1a 50%, #ff5e00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* benefits -> glass pills */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:nth-child(2) > div:nth-of-type(1) > div {
+  max-width: 24rem;
+  padding: .65rem .9rem;
+  border-radius: .85rem;
+  border: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, .72);
+  transition: border-color .2s, background .2s;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:nth-child(2) > div:nth-of-type(1) > div:hover {
+  border-color: rgba(255, 122, 26, .4);
+  background: rgba(255, 255, 255, .06);
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:nth-child(2) > div:nth-of-type(1) > div > svg {
+  box-sizing: content-box;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 122, 26, .15);
+}
+
+/* floating sample candidate card (large screens only) */
+@media (min-width: 1280px) and (min-height: 820px) {
+  div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > div:nth-child(2)::after {
+    content: "TOP CANDIDATE\A Juan Dela Cruz  ·  Frontend Developer\A 92% screening score";
+    white-space: pre;
+    display: block;
+    width: 21rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.25rem 1.4rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-left: 3px solid #ff7a1a;
+    font-size: .8rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, .78);
+    background:
+      linear-gradient(90deg, #ff7a1a, #ffb26b) left bottom / 92% 4px no-repeat,
+      rgba(22, 22, 22, .92);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9);
+    animation: ap-float 6s ease-in-out infinite;
+  }
+}
+
+/* feature line above the footer text */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:first-child > p:last-child::before {
+  content: "Resume parsing  ·  Auto screening score  ·  Interview scheduling  ·  Notifications";
+  display: block;
+  margin-bottom: .75rem;
+  font-size: .7rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, .5);
+}
+
+/* ---------- FORM SIDE ---------- */
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:last-child {
+  position: relative;
+  overflow: hidden;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:last-child::before {
+  content: "";
+  position: absolute;
+  right: -96px;
+  top: -96px;
+  width: 300px;
+  height: 300px;
+  border-radius: 9999px;
+  background: rgba(255, 122, 26, .1);
+  filter: blur(100px);
+  pointer-events: none;
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:last-child > div {
+  position: relative;
+  max-width: 460px;
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(17, 17, 17, .8);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
+  backdrop-filter: blur(20px);
+  animation: ap-rise .7s .15s cubic-bezier(.2, .8, .2, 1) both;
+}
+@media (min-width: 640px) {
+  div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:last-child > div { padding: 2.5rem; }
+}
+div[class*="lg:grid-cols-[0.9fr_1.1fr]"] > div:last-child > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2.5rem;
+  right: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 122, 26, .7), transparent);
+  pointer-events: none;
+}
+
+/* keep the dark input colour when the browser autofills email / password */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #101010 inset !important;
+  -webkit-text-fill-color: #f4f4f4 !important;
+  caret-color: #ffffff;
+  transition: background-color 9999s ease-in-out 0s;
+}

@@ -1,0 +1,56 @@
+erDiagram
+    USERS ||--o| APPLICANT_PROFILES : "has (if role = applicant)"
+    USERS ||--o{ JOB_POSTINGS : "creates (HR/Hiring Manager)"
+    APPLICANT_PROFILES ||--o{ RESUMES : "uploads"
+    JOB_POSTINGS ||--o{ APPLICATIONS : "receives"
+    APPLICANT_PROFILES ||--o{ APPLICATIONS : "submits"
+    RESUMES ||--o{ APPLICATIONS : "attached to"
+
+    USERS {
+        int id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        enum role "hr_manager, hiring_manager, interviewer, applicant"
+        boolean is_active
+        timestamp created_at
+    }
+
+    JOB_POSTINGS {
+        int id PK
+        varchar title
+        text description
+        text requirements
+        jsonb screening_criteria
+        enum status "draft, open, closed"
+        int created_by FK
+        timestamp created_at
+    }
+
+    APPLICANT_PROFILES {
+        int id PK
+        int user_id FK "UK, one-to-one with USERS"
+        varchar phone
+        text address
+        text summary
+        timestamp created_at
+    }
+
+    RESUMES {
+        int id PK
+        int applicant_id FK
+        varchar file_path
+        varchar file_format "pdf, docx, scanned"
+        text parsed_text
+        timestamp uploaded_at
+    }
+
+    APPLICATIONS {
+        int id PK
+        int job_posting_id FK
+        int applicant_id FK
+        int resume_id FK
+        enum status "applied, screened, shortlisted, interviewed, hired, rejected"
+        numeric score
+        timestamp created_at
+    }
