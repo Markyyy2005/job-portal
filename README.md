@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # JobPortal — Automated Recruitment and Screening Platform
 
 JobPortal is the capstone implementation of **JobPortal: An Automated Recruitment and Screening Platform (ARSP)**. It centralizes job postings, applicant profiles, resume uploads/parsing, criteria-based screening, candidate ranking, interview scheduling, evaluations, pipeline management, and recruitment analytics.
@@ -498,3 +499,6 @@ The implementation here focuses on making the capstone runnable end-to-end first
 ## 20. Academic source basis
 
 This implementation was based on the uploaded **Software Project Management Plan for JobPortal: An Automated Recruitment and Screening Platform** and the supplied `JobPortal_ERD.mermaid`. The project plan identifies the system's purpose as reducing hiring time and manual workload through automated resume parsing, screening, and criteria-based ranking. fileciteturn0file0L33-L55
+=======
+# job-portal
+>>>>>>> 6eddec6ba940e2406387d7d9ee76a221ce3cd1f5
