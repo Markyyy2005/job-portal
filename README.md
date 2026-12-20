@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # JobPortal — Automated Recruitment and Screening Platform
 
 JobPortal is the capstone implementation of **JobPortal: An Automated Recruitment and Screening Platform (ARSP)**. It centralizes job postings, applicant profiles, resume uploads/parsing, criteria-based screening, candidate ranking, interview scheduling, evaluations, pipeline management, and recruitment analytics.
